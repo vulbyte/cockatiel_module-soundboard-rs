@@ -298,7 +298,7 @@ async fn send_to_chat(
 ) {
     let Some(ud) = &chat.user_data else { return };
     let container = ContainerForEngine {
-        version: 2,
+        version: 3,
         auth_token: s.auth_token.clone(),
         module_name: s.module_name.clone(),
         module_instance_uuid7: s.instance_uuid7.clone(),
@@ -312,6 +312,7 @@ async fn send_to_chat(
             actor_handle: ud.username.clone(),
             actor_uuid7: chat.user_uuid7.clone(),
             channel_id: chat.channel_id.clone(),
+            ..Default::default()
         })),
     };
     send_container(write, container).await;
@@ -409,7 +410,7 @@ async fn run_session(
 
     // Register the !snd command so the engine routes `!snd <name>` to us.
     let commands = ContainerForEngine {
-        version: 2,
+        version: 3,
         auth_token: session.auth_token.clone(),
         module_name: session.module_name.clone(),
         module_instance_uuid7: session.instance_uuid7.clone(),
@@ -447,7 +448,7 @@ async fn run_session(
         match container.payload {
             Some(ModulePayload::AuthVerify(_)) => {
                 let reply = ContainerForEngine {
-                    version: 2,
+                    version: 3,
                     auth_token: s.auth_token.clone(),
                     module_name: s.module_name.clone(),
                     module_instance_uuid7: s.instance_uuid7.clone(),
@@ -461,7 +462,7 @@ async fn run_session(
                 let MessagePreProcess { message_uuid7: uuid, raw_message, audio, audio_type } = pre;
                 if !uuid.is_empty() {
                     let receipt = ContainerForEngine {
-                        version: 2,
+                        version: 3,
                         auth_token: s.auth_token.clone(),
                         module_name: s.module_name.clone(),
                         module_instance_uuid7: s.instance_uuid7.clone(),
@@ -473,7 +474,7 @@ async fn run_session(
                 }
                 // ACK the stage on EVERY path so the pipeline never stalls.
                 let ack = ContainerForEngine {
-                    version: 2,
+                    version: 3,
                     auth_token: s.auth_token.clone(),
                     module_name: s.module_name.clone(),
                     module_instance_uuid7: s.instance_uuid7.clone(),
@@ -548,7 +549,7 @@ async fn run_session(
             Some(ModulePayload::MessageInProcess(process)) => {
                 if !process.message_uuid7.is_empty() {
                     let receipt = ContainerForEngine {
-                        version: 2,
+                        version: 3,
                         auth_token: s.auth_token.clone(),
                         module_name: s.module_name.clone(),
                         module_instance_uuid7: s.instance_uuid7.clone(),
@@ -559,7 +560,7 @@ async fn run_session(
                     send_container(&write_shared, receipt).await;
                 }
                 let ack = ContainerForEngine {
-                    version: 2,
+                    version: 3,
                     auth_token: s.auth_token.clone(),
                     module_name: s.module_name.clone(),
                     module_instance_uuid7: s.instance_uuid7.clone(),
