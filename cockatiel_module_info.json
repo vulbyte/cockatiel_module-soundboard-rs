@@ -31,26 +31,7 @@
     "build",
     "--release"
   ],
-  "credentials": [
-    {
-      "key": "price",
-      "label": "Score cost per sound",
-      "list": false,
-      "sensitive": false
-    },
-    {
-      "key": "sounds_dir",
-      "label": "Sounds folder (drop wav/mp3/flac/ogg files here)",
-      "list": false,
-      "sensitive": false
-    },
-    {
-      "key": "volume",
-      "label": "Volume (0..1, applied after normalisation)",
-      "list": false,
-      "sensitive": false
-    }
-  ],
+  "credentials": [],
   "autostart": false,
   "authority": 0,
   "min_rank": 0,
