@@ -1,6 +1,6 @@
 {
   "name": "soundboard",
-  "description": "Viewers spend points to play a sound effect on the streamer's machine (!snd airhorn, !snd laugh). Drop audio files (wav/mp3/flac/ogg) into the sounds_dir folder and the module picks them all up automatically \u2014 the file stem is the command name. Every clip is normalised to a target loudness (-14 LUFS, K-weighted) then played at the single volume (default 30%), so a quiet and a loud recording sound the same and a loud clip never blasts. Sounds play serially: one at a time, the next starts the moment the previous finishes. Optional cooldown_secs adds a fixed pause between plays.",
+  "description": "Viewers spend points to play a sound effect on the streamer's machine with toggleable pages (!soundboard <sound>, alias !snd <sound>). Drop audio files (wav/mp3/flac/ogg) into the sounds_dir folder or page subfolders \u2014 root files are the default page, each subfolder is a page, and file stems are sound names (bare when unique or page/name). Use !soundboard list, and !soundboard enable|disable <page> (mod+ by default, configurable via page_toggle_role). Disabled pages reject sounds; enabled state persists in data_dir/pages.json. Every clip is normalised to a target loudness (-14 LUFS, K-weighted) then played at the single volume (default 30%). Sounds play serially: one at a time, optional cooldown_secs adds a fixed pause.",
   "version": "0.1.0",
   "capabilities": "preprocess",
   "root_file": "./src/main.rs",
